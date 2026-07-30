@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->version = 2026072000;
-$plugin->requires = 2019052000;  // Moodle 3.7.
+$plugin->requires = 2023042400;  // Moodle 4.2.
 $plugin->component = 'block_ubicast';
 $plugin->release = '2.2';
 $plugin->maturity = MATURITY_STABLE;
