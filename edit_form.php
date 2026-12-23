@@ -57,7 +57,13 @@ class block_ubicast_edit_form extends block_edit_form {
             get_string('block_types', 'block_ubicast'), $types);
         $select->setMultiple(true);
         $mform->setType('config_types', PARAM_TEXT);
-        $mform->setDefault('config_types', ['c', 'v', 'l', 'p']);
+        // HTML_QuickForm merges array default values key by key (see HTML_QuickForm::arrayMerge()),
+        // so the saved selection loaded by set_data() would be merged into this default instead of
+        // replacing it (e.g. a saved ['l'] would become ['l', 'v', 'l', 'p']). The default is
+        // therefore only set when the instance has no saved selection.
+        if (!isset($this->block->config->types)) {
+            $mform->setDefault('config_types', ['c', 'v', 'l', 'p']);
+        }
         $mform->addHelpButton('config_types', 'block_types', 'block_ubicast');
 
         $orders = [
