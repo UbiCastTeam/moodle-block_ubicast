@@ -45,7 +45,7 @@ $string['block_types_v'] = 'Videos';
 $string['pluginname'] = 'Nudgis media list';
 $string['privacy:metadata'] = 'The "block_ubicast" plugin does not store any personal data.';
 $string['resource_id'] = 'Nudgis resource ID';
-$string['resource_id_help'] = 'Enter the Nudgis resource ID. Example, for a channel: "c124cbdfb0e5c9e28a30". You can also use special keywords. For example, "sync" to embed a resource that will be linked to the course (requires Nudgis >= 14.1.0). When a channel or media link is pasted into this field, the resource ID will be extracted automatically.';
+$string['resource_id_help'] = 'Select a resource from Nudgis or enter its resource ID. Example, for a channel: "c124cbdfb0e5c9e28a30". When a Nudgis permalink (example: "https://nudgis.example.com/permalink/c124cbdfb0e5c9e28a30/") is pasted into this field, the resource ID will be extracted automatically. You can also use special keywords. For example, "sync" to embed a resource that will be linked to the course (requires Nudgis >= 14.1.0).';
 $string['setting_default_resourceid'] = 'Default resource ID';
 $string['setting_default_resourceid_desc'] = 'Default value for the resource ID field when adding a new block. Use the keyword "sync" to embed a channel linked to the course (requires Nudgis >= 14.1.0), or a resource ID such as "c124cbdfb0e5c9e28a30". Leave empty to force the user to select a resource to embed.';
 $string['ubicast:addinstance'] = 'Add a new videos block';

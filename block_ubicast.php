@@ -78,6 +78,22 @@ class block_ubicast extends block_base {
     }
 
     /**
+     * Save the instance configuration.
+     *
+     * The resource ID is cleaned with the helper shared with the other UbiCast plugins, so that a
+     * pasted Nudgis URL (e.g. a permalink) is replaced by the resource ID it contains.
+     *
+     * @param stdClass $data The configuration data submitted by the form.
+     * @param bool $nolongerused Not used.
+     */
+    public function instance_config_save($data, $nolongerused = false) {
+        if (isset($data->resourceid)) {
+            $data->resourceid = \mod_ubicast\local\resource_id::clean($data->resourceid);
+        }
+        parent::instance_config_save($data, $nolongerused);
+    }
+
+    /**
      * Returns the block content.
      *
      * @return string

@@ -45,7 +45,7 @@ $string['block_types_v'] = 'Vidéos';
 $string['pluginname'] = 'Liste de médias de Nudgis';
 $string['privacy:metadata'] = 'Le plugin "block_ubicast" ne stocke aucune information personnelle.';
 $string['resource_id'] = 'Identifiant de la ressource de Nudgis';
-$string['resource_id_help'] = 'Entrez un identifiant de ressource. Par exemple, pour une chaîne: "c124cbdfb0e5c9e28a30". Vous pouvez également utiliser des mots clés spéciaux. Par exemple, "sync" pour embarquer une chaîne qui sera liée au cours (requiert Nudgis >= 14.1.0). Lorsqu\'un lien de chaîne ou de média est collé dans ce champ, l\'identifiant de ressource sera extrait automatiquement. Laissez le champ vide pour obliger l\'utilisateur à sélectionner un élément à intégrer.';
+$string['resource_id_help'] = 'Sélectionnez une ressource de Nudgis ou entrez son identifiant de ressource. Par exemple, pour une chaîne : "c124cbdfb0e5c9e28a30". Lorsqu\'un lien permanent Nudgis (exemple : "https://nudgis.example.com/permalink/c124cbdfb0e5c9e28a30/") est collé dans ce champ, l\'identifiant de ressource sera extrait automatiquement. Vous pouvez également utiliser des mots clés spéciaux. Par exemple, "sync" pour embarquer une chaîne qui sera liée au cours (requiert Nudgis >= 14.1.0).';
 $string['setting_default_resourceid'] = 'Identifiant de ressource par défaut';
 $string['setting_default_resourceid_desc'] = 'Valeur par défaut du champ identifiant de ressource lors de l\'ajout d\'un nouveau bloc. Utilisez le mot clé "sync" pour embarquer une chaîne liée au cours (requiert Nudgis >= 14.1.0), ou un identifiant de ressource comme "c124cbdfb0e5c9e28a30".';
 $string['ubicast:addinstance'] = 'Ajouter un nouveau bloc vidéos';

@@ -54,8 +54,13 @@ encodes the type**, followed by 19 lowercase alphanumerics (validated as
 - `l` → live
 - `p` → photos
 
-`edit_form.php` lets the user paste a full Nudgis URL into the resource-id field; an
-inline `onchange` regex (`(?:^|/)([cvlp][a-z0-9]{19})...`) extracts just the id.
+The user can paste a Nudgis URL containing the id as a path segment (e.g. a permalink
+`https://nudgis.example.com/permalink/c124cbdfb0e5c9e28a30/`) into the resource-id field;
+only the id is kept. This logic is shared with the other UbiCast plugins and lives in
+`mod_ubicast`: `MediaSelector.extractResourceId()` (`statics/media_selector.js`, client
+side, on `change`/`paste`) and `\mod_ubicast\local\resource_id::clean()` (server side,
+called from `instance_config_save()` in `block_ubicast.php`). Page URLs based on slugs
+(`/videos/<slug>/`, `/channels/<slug>/`) do not contain the id and are not handled.
 
 ## Config fields (per block instance)
 
@@ -67,7 +72,7 @@ Defined in `edit_form.php`, stored in the block's instance config (no DB table):
 | `config_height` | int | `400` | iframe height in px |
 | `config_types` | multi-select | all of `c,v,l,p` | Sent as `filters={"itemType":[...]}`; requires Nudgis >= 13.0.0 |
 | `config_orderby` | select | `-creation_date` | Sent as `orderBy`; requires Nudgis >= 13.0.0 |
-| `config_resourceid` | text (`PARAM_ALPHANUMEXT`) | — | The Nudgis object id; required for the block to render |
+| `config_resourceid` | text (`PARAM_TEXT`, cleaned on save) | — | The Nudgis object id; required for the block to render |
 
 `instance_allow_multiple()` and `instance_allow_config()` are both `true`;
 `applicable_formats()` allows the block everywhere except the Dashboard (`my`).

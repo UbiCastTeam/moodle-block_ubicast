@@ -120,19 +120,38 @@ class block_ubicast_edit_form extends block_edit_form {
                     } else {
                         var script = document.createElement("script");
                         script.type = "text/javascript";
-                        script.src = "' . $CFG->wwwroot . '/mod/ubicast/statics/media_selector.js?_=m10";
+                        script.src = "' . $CFG->wwwroot . '/mod/ubicast/statics/media_selector.js?_=m12";
                         script.onload = initMediaSelector;
                         document.head.appendChild(script);
                     }
                 })();
             </script>');
 
-        $mform->addElement('text', 'config_resourceid', get_string('resource_id', 'block_ubicast'),
-            ['onchange' => "javascript: this.value = ((new RegExp('(?:^|/)([cvlp][a-z0-9]{19})($:^|/)').exec(this.value)) || [null, this.value])[1]"]);
-        $mform->setType('config_resourceid', PARAM_ALPHANUMEXT);
+        // A pasted URL is replaced by the resource ID it contains by the media selector script
+        // (client side) and by \mod_ubicast\local\resource_id::clean() in instance_config_save()
+        // (server side). PARAM_TEXT is used here so the URL reaches the server side cleaning intact.
+        $mform->addElement('text', 'config_resourceid', get_string('resource_id', 'block_ubicast'));
+        $mform->setType('config_resourceid', PARAM_TEXT);
         // An empty global default intentionally leaves the field empty (no fallback).
         $defaultresourceid = get_config('block_ubicast', 'default_resourceid');
         $mform->setDefault('config_resourceid', $defaultresourceid !== false ? $defaultresourceid : '');
         $mform->addHelpButton('config_resourceid', 'resource_id', 'block_ubicast');
+    }
+
+    /**
+     * Validate the form data.
+     *
+     * An empty resource ID is allowed: the global default resource ID is used in that case.
+     *
+     * @param array $data Array of ("fieldname" => value) of submitted data.
+     * @param array $files Array of uploaded files "element_name" => tmp_file_path.
+     * @return array Array of ("fieldname" => error message).
+     */
+    public function validation($data, $files) {
+        $errors = parent::validation($data, $files);
+        if (\mod_ubicast\local\resource_id::is_invalid($data['config_resourceid'] ?? '')) {
+            $errors['config_resourceid'] = get_string('form_resource_invalid', 'mod_ubicast');
+        }
+        return $errors;
     }
 }
